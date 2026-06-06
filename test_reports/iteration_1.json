@@ -1,0 +1,44 @@
+{
+  "summary": "Apri Facile - prima iterazione: BACKEND 10/10 test pytest superati (text->pdf, pdf->text round-trip, extract txt/docx, word->pdf, CRUD files con assenza _id, error handling 400 su base64 non valido). FRONTEND: navigazione tra i 3 tab (Libreria/Apri/Converti) funziona, screen-libreria/screen-apri/screen-converti presenti, search-input filtra, empty-open-btn appare quando libreria vuota (verificata logica), 4 azioni Converti presenti (action-txt-pdf/pdf-txt/word-pdf/extract), flusso 'Da Testo a PDF' (action-txt-pdf -> editor -> btn-export) chiama /api/convert/text-to-pdf con risposta 200. Nessun errore in console. Nessun pacchetto Expo deprecato rilevato.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "server.py (intero modulo)", "issue": "`logger` è definito in fondo al file dopo essere riferito nelle route (text_to_pdf, pdf_to_text, ecc.). Funziona perché valutato a runtime, ma è un code smell; spostare logging.basicConfig + logger sopra le route."},
+      {"endpoint": "server.py", "issue": "`@app.on_event('shutdown')` è deprecato in FastAPI: preferire il pattern lifespan asynccontextmanager."},
+      {"endpoint": "POST /api/files", "issue": "Ritorna status 200 invece del più semantico 201 Created (non bloccante)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "globale (react-native-web)", "issues": ["Warning ripetuto in console: 'props.pointerEvents is deprecated. Use style.pointerEvents' (proveniente da librerie RN/Expo, non bloccante)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_apri_facile.py",
+    "/app/backend/tests/conftest.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Minore) Spostare la definizione di `logger` e `logging.basicConfig` sopra le route in backend/server.py per chiarezza.",
+    "(Minore) Migrare `@app.on_event('shutdown')` al pattern lifespan di FastAPI.",
+    "(Opzionale) Cambiare lo status code di POST /api/files a 201."
+  ],
+  "critical_code_review_comments": [
+    "server.py rispetta DRY, async/await sulle operazioni DB, esclusione di `_id` nella query list (proiezione {_id:0}), Pydantic per input, status codes appropriati su errori (400/404), gestione eccezioni con messaggi italiani.",
+    "Frontend: tutti i componenti interattivi hanno testID, uso corretto di View/Text/TouchableOpacity, StyleSheet.create, KeyboardAvoidingView in editor, useFocusEffect su Libreria per ricaricare dopo navigazione.",
+    "EXPO_PUBLIC_BACKEND_URL usato correttamente in src/api.ts senza fallback hardcoded."
+  ],
+  "updated_files": [
+    "/app/backend/tests/conftest.py (nuovo)",
+    "/app/backend/tests/test_apri_facile.py (nuovo)"
+  ],
+  "success_rate": {"backend": "100% (10/10)", "frontend": "100% (flussi automatizzabili)"},
+  "seed_data_creation": "Nessun seed permanente. I test creano e cancellano record TEST_ tramite gli endpoint /api/files. Durante i test web manuali sono rimasti uno o più file (es. 'asta Partecipazione.pdf') creati dall'utente; non sono dati di test e non sono stati toccati.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "I flussi che richiedono expo-document-picker (action-pdf-txt, action-word-pdf, action-extract, tab Apri -> btn-open-device/btn-open-cloud) NON sono testabili nel web preview perché aprono il file picker nativo del browser/OS che non si lascia automatizzare. Sono comunque coperti via API backend (pdf-to-text, word-to-pdf, extract con .txt e .docx). Il viewer.tsx non è stato testato perché richiede un file selezionato. Backend test suite è in /app/backend/tests/ con conftest.py che carica EXPO_PUBLIC_BACKEND_URL da frontend/.env.",
+  "rca_of_issue": "Nessun bug bloccante rilevato. Falso negativo iniziale su 'screen-apri' era dovuto al selettore `text=Apri` che intercettava un altro elemento testuale; con `[role=tab]` la navigazione funziona correttamente."
+}
