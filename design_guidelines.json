@@ -1,0 +1,104 @@
+{
+  "theme_and_archetype": {
+    "theme": "light",
+    "archetype": "4 (Swiss & High-Contrast) - Modified 'Soft Utility'",
+    "description": "A highly elegant, sober, and minimalist utility app. It avoids the 'tech-bro' look by using an off-white/linen base, deep structural charcoal/slate for text and primary actions, and relies heavily on typography and negative space rather than heavy shadows or colorful gradients. 1px borders separate elements to maintain an architectural, clean feel."
+  },
+  "typography": {
+    "strategy": "Soft Utility pairing: Clean geometric heading with a legible, friendly body font.",
+    "fonts": {
+      "headings": "Outfit",
+      "body": "Manrope"
+    },
+    "scales": {
+      "h1_screen_title": "text-3xl sm:text-4xl font-bold tracking-tight text-slate-900",
+      "h2_section": "text-xl sm:text-2xl font-semibold tracking-tight text-slate-800",
+      "h3_item": "text-base sm:text-lg font-medium text-slate-900",
+      "body": "text-sm sm:text-base font-normal text-slate-600",
+      "overline": "text-xs font-bold tracking-[0.2em] uppercase text-slate-500"
+    }
+  },
+  "colors": {
+    "background": {
+      "app": "bg-[#F9F9F8]",
+      "surface": "bg-white",
+      "elevated": "bg-[#F4F4F2]"
+    },
+    "text": {
+      "primary": "text-[#111111]",
+      "secondary": "text-[#666666]",
+      "tertiary": "text-[#999999]"
+    },
+    "primary": {
+      "DEFAULT": "bg-[#1A1A1A]",
+      "hover": "hover:bg-[#333333]",
+      "text": "text-white"
+    },
+    "borders": "border-[#E5E5E5]",
+    "file_type_accents": {
+      "pdf": "text-red-600 bg-red-50",
+      "word": "text-blue-600 bg-blue-50",
+      "excel": "text-green-600 bg-green-50",
+      "text": "text-slate-600 bg-slate-100",
+      "image": "text-purple-600 bg-purple-50"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous vertical rhythm. Use p-4 to p-6 for list items. Mobile-first bottom navigation.",
+    "container": "max-w-md mx-auto min-h-screen pb-20 bg-[#F9F9F8] shadow-sm relative overflow-hidden",
+    "list_item": "flex items-center gap-4 py-4 px-5 border-b border-[#E5E5E5] bg-white hover:bg-[#F9F9F8] transition-colors cursor-pointer",
+    "bottom_nav": "fixed bottom-0 left-0 right-0 max-w-md mx-auto h-16 bg-white/90 border-t border-[#E5E5E5] flex justify-around items-center z-50 backdrop-blur-xl"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "instructions": "Use Lucide React. Set strokeWidth={1.5} for an elegant, lightweight feel."
+  },
+  "components": {
+    "buttons": "Shadcn UI Button. Rounded-2xl for friendly tap targets. Primary is solid charcoal. Secondary is outline with transparent bg and charcoal border.",
+    "inputs": "Shadcn UI Input. High h-12 for mobile tap area. bg-white border border-[#E5E5E5] rounded-xl focus:ring-1 focus:ring-slate-900 focus:border-slate-900.",
+    "tabs": "Shadcn UI Tabs. Use for sub-navigation within screens if needed, otherwise rely on the custom bottom nav bar.",
+    "cards": "Avoid standard box-shadow cards. Use flat white surfaces with 1px border (#E5E5E5) and rounded-2xl corners."
+  },
+  "screens": {
+    "Libreria": {
+      "purpose": "Recent files and search.",
+      "layout": "Sticky header with large title 'Libreria' and a search bar ('Cerca file...'). Below, a list of 'Recenti' (Recent files).",
+      "items": "Each item shows a subtle rounded square icon (color-coded by type but muted), title, and date.",
+      "data_testid_strategy": "data-testid='screen-libreria', data-testid='search-input', data-testid='file-item-{id}'"
+    },
+    "Apri": {
+      "purpose": "File picker and import options.",
+      "layout": "Grid of large touch targets (bento style) for 'Apri da dispositivo', 'Google Drive', 'Dropbox', 'Incolla link'.",
+      "visuals": "Use the clean office desk minimalist image as a subtle header background with a white gradient overlay to keep it elegant.",
+      "data_testid_strategy": "data-testid='screen-apri', data-testid='btn-open-device', data-testid='btn-open-cloud'"
+    },
+    "Converti": {
+      "purpose": "Conversion tools list.",
+      "layout": "Vertical list of distinct actions. 'Da Testo a PDF', 'Da PDF a Testo', 'Da Word a PDF'. Minimalist arrows in the icons.",
+      "data_testid_strategy": "data-testid='screen-converti', data-testid='action-txt-pdf', data-testid='action-pdf-txt'"
+    },
+    "Visualizzatore": {
+      "purpose": "Universal file reader.",
+      "layout": "Full screen view. Header with 'Indietro' (Back) button. White canvas for content. Bottom floating action bar for 'Condividi' (Share) or 'Modifica' (Edit) if text.",
+      "data_testid_strategy": "data-testid='screen-viewer', data-testid='btn-back-viewer', data-testid='viewer-content'"
+    },
+    "Editor testo": {
+      "purpose": "Edit extracted text and export.",
+      "layout": "Header with 'Salva' and 'Esporta PDF'. Main body is a seamless full-height textarea with no visible borders, using the clean body font (Manrope) for comfortable typing.",
+      "data_testid_strategy": "data-testid='screen-editor', data-testid='text-editor-area', data-testid='btn-export'"
+    }
+  },
+  "media": {
+    "empty_state_texture": "https://images.unsplash.com/photo-1603484477859-abe6a73f9366?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBwYXBlciUyMHRleHR1cmV8ZW58MHx8fHwxNzgwNzQ5NTg2fDA&ixlib=rb-4.1.0&q=85",
+    "onboarding_header": "https://images.pexels.com/photos/36123565/pexels-photo-36123565.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the Italian copy provided in the JSON.",
+    "Build a mobile-first UI centered in the browser (max-w-md mx-auto) to mimic a mobile app on desktop.",
+    "Do NOT use generic purple or blue SaaS gradients. Keep backgrounds off-white (#F9F9F8) and surfaces flat white.",
+    "Implement a fixed bottom navigation bar containing icons for: Libreria, Apri, Converti.",
+    "Include 'data-testid' on all interactive elements as requested.",
+    "Use lucide-react with strokeWidth={1.5} for all icons to maintain elegance.",
+    "For the text editor, ensure the textarea fills the available screen height without awkward double scrollbars."
+  ]
+}
